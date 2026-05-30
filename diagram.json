@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "author": "Tiago Polidorio",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 200, "left": 250, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": 30, "left": 80, "attrs": {} },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir1", "top": 30, "left": 520, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 440, "left": 180, "attrs": {} },
+    { "type": "wokwi-buzzer", "id": "buz1", "top": 440, "left": 380, "attrs": { "volume": "0.5" } },
+    { "type": "wokwi-lcd1602", "id": "lcd1", "top": 200, "left": 520, "attrs": { "pins": "i2c", "address": "0x27" } },
+    { "type": "wokwi-led", "id": "led1", "top": 440, "left": 550, "attrs": { "color": "green" } },
+    { "type": "wokwi-resistor", "id": "res1", "top": 490, "left": 550, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    ["uno:5V",  "dht1:VCC", "red",   []],
+    ["uno:GND", "dht1:GND", "black", []],
+    ["uno:2",   "dht1:SDA", "green", []],
+    ["uno:5V",  "pir1:VCC", "red",   []],
+    ["uno:GND", "pir1:GND", "black", []],
+    ["uno:3",   "pir1:OUT", "green", []],
+    ["uno:5V",  "relay1:VCC", "red",   []],
+    ["uno:GND", "relay1:GND", "black", []],
+    ["uno:4",   "relay1:IN",  "green", []],
+    ["uno:5",   "buz1:1",   "green", []],
+    ["uno:GND", "buz1:2",   "black", []],
+    ["uno:5V",  "lcd1:VCC", "red",   []],
+    ["uno:GND", "lcd1:GND", "black", []],
+    ["uno:A4",  "lcd1:SDA", "blue",  []],
+    ["uno:A5",  "lcd1:SCL", "blue",  []],
+    ["uno:6",   "led1:A",   "green", []],
+    ["led1:K",  "res1:1",   "green", []],
+    ["res1:2",  "uno:GND",  "black", []]
+  ]
+}
